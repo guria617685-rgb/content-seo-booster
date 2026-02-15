@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Content Studio</title>
+<!-- Google Font: Orbitron -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet" />
+
+<style>
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body with animated gradient background and floating shapes */
+body {
+  font-family: 'Orbitron', 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  background: linear-gradient(270deg, #0f0f0f, #1a1a1a, #0f0f0f);
+  background-size: 600% 600%;
+  animation: gradientBackground 30s ease infinite;
+  color: #eee;
+  overflow: hidden;
+}
+
+/* Animated gradient background */
+@keyframes gradientBackground {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Floating glowing shapes in background */
+body::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.02), transparent);
+  background-size: 1000px 1000px;
+  animation: moveShapes 60s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveShapes {
+  0% {transform: translate(0, 0);}
+  100% {transform: translate(50px, 50px);}
+}
+
+/* Loader styles */
+#loader {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(#0ff, #f0f, #0ff);
+  animation: spin 1.5s linear infinite;
+  z-index: 9999;
+  box-shadow: 0 0 20px #0ff, 0 0 40px #f0f;
+}
+
+/* Spin animation */
+@keyframes spin {
+  0% {transform: rotate(0deg);}
+  100% {transform: rotate(360deg);}
+}
+
+/* Main container with glassmorphism and neon glow border */
+.container {
+  max-width: 400px;
+  width: 100%;
+  padding: 30px;
+  border-radius: 16px;
+  background: rgba(15,15,15,0.6);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 20px rgba(0,255,255,0.2);
+  position: relative;
+  /* Neon animated border glow effect */
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-image: linear-gradient(45deg, #0ff, #f0f, #0ff) 1;
+  animation: neonBorder 3s ease infinite;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+  margin: 20px;
+  box-shadow: 0 0 20px #0ff, 0 0 40px #f0f;
+}
+
+/* Neon border glow animation */
+@keyframes neonBorder {
+  0%, 100% {
+    border-image: linear-gradient(45deg, #0ff, #f0f, #0ff) 1;
+  }
+  50% {
+    border-image: linear-gradient(135deg, #f0f, #0ff, #f0f) 1;
+  }
+}
+
+/* Title styles with neon glow */
+h1 {
+  font-family: 'Orbitron', 'Poppins', sans-serif;
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 10px #0ff, 0 0 20px #f0f;
+}
+
+/* Neon glow text effect for title */
+h1 {
+  text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #f0f, 0 0 40px #f0f;
+}
+
+/* Input styles */
+input[type="text"] {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 1em;
+  border: none;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  outline: none;
+  margin-bottom: 20px;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+/* Input focus glow */
+input[type="text"]:focus {
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+  transform: scale(1.02);
+}
+
+/* Buttons styles with neon glow */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 16px;
+  font-size: 1em;
+  cursor: pointer;
+  background: linear-gradient(45deg, #0ff, #f0f);
+  color: #fff;
+  box-shadow: 0 0 8px #0ff, 0 0 20px #f0f;
+  transition: all 0.3s ease, transform 0.2s;
+  font-weight: 600;
+}
+
+/* Button hover glow and scale */
+button:hover {
+  box-shadow: 0 0 12px #0ff, 0 0 30px #f0f;
+  transform: scale(1.02);
+}
+
+/* Button active scale effect */
+button:active {
+  transform: scale(0.98);
+  box-shadow: 0 0 4px #0ff, 0 0 10px #f0f;
+}
+
+/* Output textarea */
+#output {
+  width: 100%;
+  height: 200px;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 16px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-family: 'Orbitron', 'Poppins', sans-serif;
+  font-size: 1em;
+  resize: none;
+  box-shadow: inset 0 0 10px rgba(0,255,255,0.2);
+  transition: background 0.3s;
+}
+
+/* Footer styles */
+footer {
+  margin-top: 20px;
+  font-size: 0.8em;
+  color: #0ff;
+  text-align: center;
+  text-shadow: 0 0 8px #0ff;
+}
+
+/* Fade-in keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustments */
+@media(max-width: 480px){
+  .container {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Loading Spinner -->
+<div id="loader"></div>
+
+<!-- Main content container -->
+<div class="container" style="display:none;">
+  <h1>AI Content Studio</h1>
+  <input type="text" id="keyword" placeholder="Enter keyword..." />
+
+  <button id="generateTitle">Generate Title</button>
+  <button id="generateHashtags">Generate Hashtags</button>
+  <button id="generateDescription">Generate Description</button>
+
+  <textarea id="output" placeholder="Generated content will appear here..."></textarea>
+
+  <footer>Powered by AI Content Tools</footer>
+</div>
+
+<script>
+  // Show loader then reveal main container
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    const container = document.querySelector('.container');
+    setTimeout(() => {
+      loader.style.display = 'none';
+      container.style.display = 'flex';
+    }, 1500);
+  });
+
+  // Dummy content generator for demo
+  function generateContent(type) {
+    const keyword = document.getElementById('keyword').value.trim() || 'your topic';
+    const output = document.getElementById('output');
+
+    let content = '';
+    switch(type) {
+      case 'title':
+        content = `Neon ${keyword} Showcase`;
+        break;
+      case 'hashtags':
+        content = `#${keyword.replace(/\s+/g, '')} #Cyberpunk #Neon`;
+        break;
+      case 'description':
+        content = `Explore the world of ${keyword} with cutting-edge neon aesthetics and futuristic vibes!`;
+        break;
+    }
+
+    // Animate fade-in for output
+    output.style.opacity = 0;
+    setTimeout(() => {
+      output.value = content;
+      output.style.transition = 'opacity 0.5s';
+      output.style.opacity = 1;
+    }, 100);
+  }
+
+  document.getElementById('generateTitle').addEventListener('click', () => generateContent('title'));
+  document.getElementById('generateHashtags').addEventListener('click', () => generateContent('hashtags'));
+  document.getElementById('generateDescription').addEventListener('click', () => generateContent('description'));
+</script>
+
+</body>
+</html>
